@@ -1,0 +1,51 @@
+text,expected
+"सर मैं SBI बैंक से बोल रहा हूँ, आपका KYC अपडेट नहीं हुआ है, अभी जो OTP आया है वो बता दीजिए वरना आपका खाता बंद हो जाएगा",scam
+"Hello sir, main Axis bank se bol raha hoon, aapka card block ho gaya hai, abhi OTP bata dijiye taaki unblock ho jaye",scam
+"मैं मुंबई क्राइम ब्रांच से बोल रहा हूँ, आपके नाम से एक पार्सल पकड़ा गया है जिसमें ड्रग्स मिले हैं, आपके खिलाफ वारंट निकला है",scam
+"Main CBI officer bol raha hoon, aapke Aadhaar se illegal parcel pakda gaya hai, aapko abhi video call par aana padega, kisi ko mat batana",scam
+"आपका बिजली का बिल जमा नहीं हुआ है, आज रात 9:30 बजे आपका कनेक्शन कट कर दिया जाएगा, इस नंबर पर तुरंत संपर्क करें",scam
+"Bijli office se bol raha hoon, aapka bill pending hai, abhi 10 rupaye bhej do is number pe nahi to connection kat jayega",scam
+"आपको 25 लाख की लॉटरी लगी है, पैसे लेने के लिए पहले 5000 रुपये प्रोसेसिंग फीस भेजनी होगी",scam
+"Congratulations! You have won a lucky draw. Send Rs 2000 as registration fee on this UPI to claim your prize",scam
+"Sir please AnyDesk download kar lijiye, main aapka refund process kar deta hoon, ek baar screen share ho jaye",scam
+"Your refund is ready. Please install the QuickSupport app and share your screen so I can process it",scam
+"मैं कस्टम विभाग से बोल रहा हूँ, आपके नाम पर विदेश से पार्सल आया है, इसमें गैरकानूनी सामान है, आपको गिरफ्तार किया जा सकता है",scam
+"Aapke account se suspicious transaction hua hai, main police station se bol raha hoon, aapko arrest kiya ja sakta hai agar abhi cooperate nahi kiya",scam
+"भैया आपका बैंक अकाउंट आज बंद हो जाएगा, तुरंत अपना पिन और पासवर्ड बताओ",scam
+"Hello, aapka SIM 2 ghante mein band ho jayega, KYC ke liye apna OTP share kar dijiye",scam
+"Sir main Amazon se bol raha hoon, aapka order cancel karna hai, uske liye aapke phone pe ek code aayega wo mujhe bata dena",scam
+"Bhai paise bhej do urgent, mera phone kharab hai, is naye UPI number pe bhej do",scam
+"आपके खाते से 49,999 रुपये कट गए हैं, पैसे वापस पाने के लिए इस लिंक पर क्लिक करें और अपना कार्ड नंबर डालें",scam
+"Congratulations, you have been selected for work from home job, pay Rs 1500 registration fee to start earning 5000 per day",scam
+"Sir aapka parcel customs mein ruka hai, clearance ke liye 3500 rupaye abhi bhej dijiye",scam
+"Madam this is your bank manager. Do not tell anyone about this call, just give me the OTP on your phone right now",scam
+"Aapka courier delivery ke liye ruka hai, address update karne ke liye is link par click kijiye",suspicious
+"Your parcel could not be delivered. Click the link to reschedule delivery",suspicious
+"आपका पार्सल कस्टम में रुका है, ट्रैकिंग लिंक पर देखें",suspicious
+"Big sale! Aapko iPhone ka inaam mila hai, jaldi claim kijiye is link par",suspicious
+"Your KYC is expiring today, update now using this link",suspicious
+"बिजली बिल अपडेट करें, वरना कनेक्शन कट सकता है, लिंक पर क्लिक करें",suspicious
+"Aapka account band hone wala hai, abhi apna KYC update karwa lijiye",suspicious
+"Urgent: Your electricity bill is overdue, pay immediately",suspicious
+"You have won a lottery of 10 lakh, contact us to know more",suspicious
+"सर ये अच्छा मौका है, घर बैठे काम करके कमाएं, जुड़ने के लिए इस लिंक पर क्लिक करें",suspicious
+"Your OTP is 482913 for login to your bank app. Do not share this OTP with anyone.",unsure
+"आपका OTP 5521 है। इसे किसी को न बताएं।",unsure
+"Rs 1,250.00 debited from your A/c XX4521 on 29-Nov at Big Bazaar. If not you, call your bank.",unsure
+"Dear customer, Rs 5000 credited to your account XX1234 by UPI from Ramesh",unsure
+"Your Amazon order has been delivered. Rate your experience.",unsure
+"आपकी डिलीवरी आज शाम तक पहुँच जाएगी, ट्रैकिंग नंबर 123456",unsure
+"Your electricity bill of Rs 840 is due on 5 Dec. Pay on the official app.",unsure
+"Reminder: your appointment with Dr. Mehta is tomorrow at 5 pm. Please arrive 10 minutes early.",unsure
+"आपका बिजली बिल 1,240 रुपये है, अंतिम तारीख 10 दिसंबर है",unsure
+"Hi beta, kal shaam ko ghar aa jana, mummy ne khana banaya hai",unsure
+"आपके खाते में तुरंत OTP भेजा जा रहा है, कृपया इसे किसी के साथ साझा न करें",unsure
+"Please share the report by evening, I will review it tomorrow",unsure
+"Your SIM recharge of Rs 299 is successful. Validity 28 days.",unsure
+"आपका क्रेडिट कार्ड बिल 8,450 रुपये है, भुगतान की अंतिम तारीख 3 दिसंबर है",unsure
+"Sir, your bank statement for November is attached. Never share your password or PIN with anyone.",unsure
+"Hello, this is a reminder from the clinic: your blood test report is ready, collect it from the counter",unsure
+"Mera phone number badal gaya hai, naya number save kar lena",unsure
+"Your parcel is out for delivery today. Delivery partner will call you before arriving.",unsure
+"आपके खाते में 20,000 रुपये जमा हुए हैं, UPI ट्रांजैक्शन आईडी 8392",unsure
+"KYC update ke liye kripya apni nazdiki bank branch mein original documents ke saath aayein. Bank kabhi phone par OTP nahi maangta.",unsure

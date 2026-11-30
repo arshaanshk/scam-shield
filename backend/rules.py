@@ -19,11 +19,12 @@ WARNING_WORDS = ["never share", "do not share", "don't share", "dont share",
                  "शेअर करू नका", "शेयर करू नका"]
 ASK_WORDS = ["bata do", "batao", "bataiye", "bhej do", "bhejo", "bhejiye",
              "send me", "tell me", "share kar", "बता दो", "बताओ", "बताइए",
-             "भेज", "सांगा", "द्या"]
+             "भेज", "सांगा", "द्या", "bata dijiye", "give me", "bata dena", "बता दीजिए"]
 MONEY_WORDS = ["paise", "पैसे", "rupaye", "रुपये", "money", "upi", "transfer", "रक्कम"]
-SEND_WORDS = ["bhej do", "bhejo", "bhejiye", "send", "de do", "दे दो", "भेज", "पाठवा"]
+SEND_WORDS = ["bhej do", "bhejo", "bhejiye", "send", "de do", "दे दो", "भेज", "पाठवा", "bhej dijiye", "भेजनी"]
 AUTHORITY_WORDS = ["cbi", "police", "पुलिस", "सीबीआई", "customs", "कस्टम",
-                   "court", "कोर्ट", "narcotics", "पोलीस", "सीबीआय", "न्यायालय"]
+                   "court", "कोर्ट", "narcotics", "पोलीस", "सीबीआय", "न्यायालय",
+                   "crime branch", "क्राइम ब्रांच"]
 THREAT_WORDS = ["arrest", "गिरफ्तार", "warrant", "वारंट", "drugs", "ड्रग्स",
                 "jail", "जेल", "अटक", "वॉरंट", "ड्रग्ज", "तुरुंग"]
 VIDEO_WORDS = ["video call", "वीडियो कॉल", "व्हिडिओ कॉल", "व्हिडीओ कॉल"]
