@@ -31,3 +31,21 @@ def test_courier_link_is_suspicious():
 
 def test_hello_is_unsure():
     assert check("Hello, how are you")["verdict"] == "unsure"
+
+
+def test_marathi_otp_request_is_scam():
+    assert check("तुमचा ओटीपी सांगा")["verdict"] == "scam"
+
+
+def test_marathi_police_arrest_is_scam():
+    assert check("पोलीस बोलतोय, तुमच्यावर अटक वॉरंट आहे")["verdict"] == "scam"
+
+
+def test_marathi_genuine_otp_message_is_unsure():
+    text = "तुमचा ओटीपी 4821 आहे. हा ओटीपी कोणालाही सांगू नका."
+    assert check(text)["verdict"] == "unsure"
+
+def test_marathi_account_threat_shows_both_reasons():
+    result = check("बँकेतून बोलतोय, तुमचा ओटीपी सांगा नाहीतर खाते बंद होईल")
+    assert "otp" in result["codes"]
+    assert "kyc" in result["codes"]

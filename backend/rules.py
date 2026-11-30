@@ -13,30 +13,39 @@ def has_any(words, text):
     return any(has_word(w, text) for w in words)
 
 
-OTP_WORDS = ["otp", "ओटीपी", "pin", "password", "cvv"]
+OTP_WORDS = ["otp", "ओटीपी", "pin", "पिन", "password", "पासवर्ड", "cvv"]
 WARNING_WORDS = ["never share", "do not share", "don't share", "dont share",
-                 "kisi ko na", "share na", "share mat", "किसी को न", "किसी को नहीं"]
+                 "share na", "share mat", "शेयर न", "शेयर मत", "साझा न",
+                 "शेअर करू नका", "शेयर करू नका"]
 ASK_WORDS = ["bata do", "batao", "bataiye", "bhej do", "bhejo", "bhejiye",
-             "send me", "tell me", "share kar", "बता दो", "बताओ", "बताइए", "भेज"]
-MONEY_WORDS = ["paise", "पैसे", "rupaye", "रुपये", "money", "upi", "transfer"]
-SEND_WORDS = ["bhej do", "bhejo", "bhejiye", "send", "de do", "दे दो", "भेज"]
+             "send me", "tell me", "share kar", "बता दो", "बताओ", "बताइए",
+             "भेज", "सांगा", "द्या"]
+MONEY_WORDS = ["paise", "पैसे", "rupaye", "रुपये", "money", "upi", "transfer", "रक्कम"]
+SEND_WORDS = ["bhej do", "bhejo", "bhejiye", "send", "de do", "दे दो", "भेज", "पाठवा"]
 AUTHORITY_WORDS = ["cbi", "police", "पुलिस", "सीबीआई", "customs", "कस्टम",
-                   "court", "कोर्ट", "narcotics"]
-THREAT_WORDS = ["arrest", "गिरफ्तार", "warrant", "वारंट", "drugs", "ड्रग्स", "jail", "जेल"]
-VIDEO_WORDS = ["video call", "वीडियो कॉल"]
+                   "court", "कोर्ट", "narcotics", "पोलीस", "सीबीआय", "न्यायालय"]
+THREAT_WORDS = ["arrest", "गिरफ्तार", "warrant", "वारंट", "drugs", "ड्रग्स",
+                "jail", "जेल", "अटक", "वॉरंट", "ड्रग्ज", "तुरुंग"]
+VIDEO_WORDS = ["video call", "वीडियो कॉल", "व्हिडिओ कॉल", "व्हिडीओ कॉल"]
 SECRET_WORDS = ["kisi ko mat", "kisi ko bhi mat", "किसी को मत", "किसी को भी मत",
-                "don't tell", "dont tell", "do not tell", "tell no one"]
+                "don't tell", "dont tell", "do not tell", "tell no one",
+                "कोणालाही सांगू नका", "कोणाला सांगू नका", "कुणालाही सांगू नका", "कुणाला सांगू नका"]
 APP_WORDS = ["anydesk", "teamviewer", "quicksupport", "screen share",
-             "screenshare", "install", "इंस्टॉल", ".apk"]
+             "screenshare", "install", "इंस्टॉल", "इन्स्टॉल", ".apk"]
 
 SOFT_RULES = [
-    ("creates urgency", ["abhi", "अभी", "turant", "तुरंत", "aaj hi", "आज ही",
-                         "aaj raat", "आज रात", "immediately", "urgent", "warna", "वरना"]),
-    ("mentions a courier or parcel", ["courier", "कूरियर", "parcel", "पार्सल", "delivery", "डिलीवरी"]),
-    ("mentions KYC or account blocking", ["kyc", "केवाईसी", "account band", "account block", "खाता बंद"]),
-    ("mentions an electricity cut", ["bijli", "बिजली", "electricity", "connection kat", "कनेक्शन कट"]),
-    ("contains a link", ["://", "www.", "bit.ly", "link", "लिंक"]),
-    ("mentions a prize or easy job", ["lottery", "लॉटरी", "inaam", "इनाम", "prize", "work from home"]),
+    ("urgency", "creates urgency",
+     ["abhi", "अभी", "turant", "तुरंत", "aaj hi", "आज ही", "aaj raat", "आज रात",
+      "immediately", "urgent", "warna", "वरना", "लगेच", "आत्ताच", "त्वरित"]),
+    ("courier", "mentions a courier or parcel",
+     ["courier", "कूरियर", "कुरिअर", "कुरियर", "parcel", "पार्सल", "delivery", "डिलीवरी"]),
+    ("kyc", "mentions KYC or account blocking",
+     ["kyc", "केवाईसी", "केवायसी", "account band", "account block", "खाता बंद", "खाते बंद"]),
+    ("electricity", "mentions an electricity cut",
+     ["bijli", "बिजली", "electricity", "connection kat", "कनेक्शन कट", "वीज"]),
+    ("link", "contains a link", ["://", "www.", "bit.ly", "link", "लिंक"]),
+    ("prize", "mentions a prize or easy job",
+     ["lottery", "लॉटरी", "inaam", "इनाम", "prize", "work from home", "बक्षीस"]),
 ]
 
 MESSAGES = {
@@ -48,55 +57,48 @@ MESSAGES = {
 
 def check(text):
     n = text.lower()
-    reasons = []
-    good_signs = []
-    strong = 0
-    soft = 0
 
+    has_otp = has_any(OTP_WORDS, n)
     warned = has_any(WARNING_WORDS, n)
 
-    if has_any(OTP_WORDS, n) and warned:
+    good_codes = []
+    good_signs = []
+    if has_otp and warned:
+        good_codes.append("otp_warning")
         good_signs.append("it warns you not to share the OTP, which genuine banks do")
 
-    if has_any(OTP_WORDS, n) and has_any(ASK_WORDS, n) and not warned:
-        strong += 1
-        reasons.append("asks you to give an OTP, PIN or password")
-
+    strong_hits = []
+    if has_otp and has_any(ASK_WORDS, n) and not warned:
+        strong_hits.append(("otp", "asks you to give an OTP, PIN or password"))
     if has_any(MONEY_WORDS, n) and has_any(SEND_WORDS, n) and not warned:
-        strong += 1
-        reasons.append("asks you to send money")
-
+        strong_hits.append(("money", "asks you to send money"))
     if has_any(AUTHORITY_WORDS, n) and has_any(THREAT_WORDS, n):
-        strong += 1
-        reasons.append("claims to be police or an agency and threatens arrest")
-
+        strong_hits.append(("authority", "claims to be police or an agency and threatens arrest"))
     if has_any(AUTHORITY_WORDS, n) and has_any(VIDEO_WORDS, n):
-        strong += 1
-        reasons.append("wants you on a video call")
-
-    if has_any(SECRET_WORDS, n) and not warned:
-        strong += 1
-        reasons.append("tells you to keep it secret")
-
+        strong_hits.append(("video", "wants you on a video call"))
+    if has_any(SECRET_WORDS, n) and not has_otp:
+        strong_hits.append(("secret", "tells you to keep it secret"))
     if has_any(APP_WORDS, n):
-        strong += 1
-        reasons.append("asks you to install an app or share your screen")
+        strong_hits.append(("app", "asks you to install an app or share your screen"))
 
-    for reason, words in SOFT_RULES:
+    soft_hits = []
+    for code, reason, words in SOFT_RULES:
         if has_any(words, n):
-            soft += 1
-            reasons.append(reason)
+            soft_hits.append((code, reason))
 
-    if strong > 0:
+    if len(strong_hits) > 0:
         verdict = "scam"
-    elif soft >= 2:
+    elif len(soft_hits) >= 2:
         verdict = "suspicious"
     else:
         verdict = "unsure"
 
+    all_hits = strong_hits + soft_hits
     return {
         "verdict": verdict,
         "message": MESSAGES[verdict],
-        "reasons": reasons,
+        "codes": [code for code, reason in all_hits],
+        "reasons": [reason for code, reason in all_hits],
+        "good_codes": good_codes,
         "good_signs": good_signs,
     }

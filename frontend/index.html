@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scam Shield</title>
+  <style>
+    :root { --blue: #4aa3df; --blue-dark: #0f5f9c; --blue-soft: #e6f3fc; --blue-line: #cfe5f6; --text: #12324a; --muted: #5c7a93; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #ffffff; color: var(--text); line-height: 1.5; }
+    header.top { position: sticky; top: 0; z-index: 5; background: #ffffff; border-bottom: 1px solid var(--blue-line); }
+    .bar { max-width: 960px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .logo { font-weight: bold; font-size: 20px; color: var(--blue-dark); margin-right: auto; }
+    nav a { color: var(--text); text-decoration: none; margin-right: 12px; font-size: 15px; }
+    nav a:hover { color: var(--blue-dark); }
+    select { font-size: 15px; padding: 6px; border: 1px solid #9ccbee; border-radius: 8px; background: #ffffff; color: var(--text); }
+    .badge { display: inline-block; font-size: 12px; background: var(--blue-soft); color: var(--blue-dark); padding: 4px 12px; border-radius: 999px; border: 1px solid var(--blue-line); }
+    .hero { background: linear-gradient(180deg, #ffffff 0%, var(--blue-soft) 100%); text-align: center; padding: 34px 16px 26px; }
+    .hero h2 { font-size: 32px; margin: 12px 0 8px; color: var(--blue-dark); }
+    .hero p { max-width: 620px; margin: 0 auto; color: var(--muted); font-size: 17px; }
+    .stats { max-width: 720px; margin: 22px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .stat { background: #ffffff; border: 1px solid var(--blue-line); border-radius: 14px; padding: 14px 8px; }
+    .stat b { display: block; font-size: 28px; color: var(--blue-dark); }
+    .stat span { font-size: 13px; color: var(--muted); }
+    section.block { max-width: 960px; margin: 0 auto; padding: 28px 16px; }
+    section.block h3 { font-size: 22px; color: var(--blue-dark); margin: 0 0 4px; }
+    .sub { color: var(--muted); margin: 0 0 16px; }
+    .card { background: #ffffff; border: 1px solid var(--blue-line); border-radius: 16px; padding: 18px; box-shadow: 0 4px 16px rgba(15, 95, 156, 0.08); }
+    .check-wrap { max-width: 640px; margin: 0 auto; }
+    #mic { display: block; margin: 8px auto 0; width: 92px; height: 92px; border-radius: 50%; border: none; background: var(--blue); color: #ffffff; font-size: 17px; }
+    #mic.listening { background: var(--blue-dark); }
+    #mic:disabled { background: #b9d9f0; }
+    #status { text-align: center; color: var(--muted); min-height: 22px; margin: 8px 0; }
+    textarea { width: 100%; font-size: 18px; padding: 10px; border: 1px solid #9ccbee; border-radius: 10px; color: var(--text); }
+    .row { display: flex; gap: 8px; margin-top: 8px; }
+    .row button { flex: 1; }
+    button.big { width: 100%; font-size: 17px; padding: 12px; margin-top: 8px; border: 1px solid var(--blue); border-radius: 10px; background: var(--blue-soft); color: var(--blue-dark); }
+    button.primary { background: var(--blue); color: #ffffff; }
+    #result { margin-top: 16px; padding: 16px; border-radius: 12px; display: none; }
+    #result.scam { background: #fde8e8; border: 2px solid #d64545; }
+    #result.suspicious { background: #fff4d6; border: 2px solid #d99a1f; }
+    #result.unsure { background: #eaf3fb; border: 2px solid #7aa9cf; }
+    #label { font-size: 22px; font-weight: bold; margin: 0; }
+    #message { font-size: 20px; line-height: 1.6; }
+    #reasons { font-size: 15px; line-height: 1.5; }
+    #panel { margin-top: 12px; padding: 12px; background: #f1f8fe; border: 1px solid var(--blue-line); border-radius: 10px; display: none; font-size: 18px; line-height: 1.6; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .step { background: #ffffff; border: 1px solid var(--blue-line); border-radius: 14px; padding: 16px; }
+    .num { width: 32px; height: 32px; border-radius: 50%; background: var(--blue-soft); color: var(--blue-dark); font-weight: bold; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+    .step h4, .sig h4 { margin: 0 0 4px; font-size: 16px; color: var(--text); }
+    .step p, .sig p { margin: 0; font-size: 14px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .sig { background: var(--blue-soft); border: 1px solid var(--blue-line); border-radius: 14px; padding: 16px; }
+    footer { border-top: 1px solid var(--blue-line); background: #f7fbfe; padding: 22px 16px; text-align: center; font-size: 14px; color: var(--muted); }
+    footer a { color: var(--blue-dark); }
+    footer p { max-width: 640px; margin: 6px auto; }
+    #chooser { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #ffffff; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center; }
+    #chooser.hidden { display: none; }
+    #chooser h2 { color: var(--blue-dark); font-size: 20px; }
+    .lang-button { width: 240px; font-size: 20px; padding: 14px; border: 1px solid var(--blue); border-radius: 12px; background: var(--blue-soft); color: var(--blue-dark); }
+    @media (max-width: 520px) { .hero h2 { font-size: 26px; } .stat b { font-size: 22px; } }
+  </style>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="top">
+    <div class="bar">
+      <div class="logo">Scam Shield</div>
+      <nav>
+        <a href="#check" data-i18n="navCheck"></a>
+        <a href="#how" data-i18n="navHow"></a>
+        <a href="#signals" data-i18n="navSignals"></a>
+      </nav>
+      <select id="lang-select">
+        <option value="hi">हिन्दी</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+  </header>
+
+   <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <span class="badge" data-i18n="badge"></span>
+        <h2 data-i18n="heroTitle"></h2>
+        <p data-i18n="heroSub"></p>
+        <div class="cta">
+          <a class="cta-main" href="#check" data-i18n="navCheck"></a>
+          <a class="cta-alt" href="#how" data-i18n="navHow"></a>
+        </div>
+        <div class="pills">
+          <span class="pill"><b>2</b><span data-i18n="stat1"></span></span>
+          <span class="pill"><b>12</b><span data-i18n="stat2"></span></span>
+          <span class="pill"><b>0</b><span data-i18n="stat3"></span></span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="ring r1"></div>
+        <div class="ring r2"></div>
+        <svg class="shield" viewBox="0 0 120 140">
+          <defs>
+            <linearGradient id="shieldGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#59b3ee"></stop>
+              <stop offset="1" stop-color="#0b5394"></stop>
+            </linearGradient>
+          </defs>
+          <path d="M60 6 L108 26 V68 C108 100 86 124 60 134 C34 124 12 100 12 68 V26 Z" fill="url(#shieldGrad)"></path>
+          <rect x="50" y="38" width="20" height="38" rx="10" fill="#ffffff"></rect>
+          <path d="M40 66 C40 86 80 86 80 66" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round"></path>
+          <path d="M60 84 V100 M48 100 H72" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round"></path>
+        </svg>
+        <div class="wave"><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="block" id="check">
+    <div class="check-wrap">
+      <h3 data-i18n="checkTitle"></h3>
+      <p class="sub" data-i18n="checkSub"></p>
+      <div class="card">
+        <div style="font-size:19px;text-align:center" data-i18n="prompt"></div>
+        <button id="mic" data-i18n="mic"></button>
+        <div id="status"></div>
+        <textarea id="text" rows="3"></textarea>
+        <div class="row">
+          <button class="big" id="sample" data-i18n="sample"></button>
+          <button class="big primary" id="go" data-i18n="check"></button>
+        </div>
+
+        <div id="result">
+          <p id="label"></p>
+          <p id="message"></p>
+          <p data-i18n="reasonsTitle"></p>
+          <ul id="reasons"></ul>
+          <button class="big" id="listen" data-i18n="listen"></button>
+          <button class="big" id="shared" data-i18n="shared"></button>
+          <button class="big" id="family" data-i18n="family"></button>
+        </div>
+        <div id="panel"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="how">
+    <h3 data-i18n="howTitle"></h3>
+    <p class="sub" data-i18n="howSub"></p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h4 data-i18n="step1t"></h4><p data-i18n="step1d"></p></div>
+      <div class="step"><div class="num">2</div><h4 data-i18n="step2t"></h4><p data-i18n="step2d"></p></div>
+      <div class="step"><div class="num">3</div><h4 data-i18n="step3t"></h4><p data-i18n="step3d"></p></div>
+      <div class="step"><div class="num">4</div><h4 data-i18n="step4t"></h4><p data-i18n="step4d"></p></div>
+    </div>
+  </section>
+
+  <section class="block" id="signals">
+    <h3 data-i18n="sigTitle"></h3>
+    <p class="sub" data-i18n="sigSub"></p>
+    <div class="grid">
+      <div class="sig"><h4 data-i18n="sig1t"></h4><p data-i18n="sig1d"></p></div>
+      <div class="sig"><h4 data-i18n="sig2t"></h4><p data-i18n="sig2d"></p></div>
+      <div class="sig"><h4 data-i18n="sig3t"></h4><p data-i18n="sig3d"></p></div>
+      <div class="sig"><h4 data-i18n="sig4t"></h4><p data-i18n="sig4d"></p></div>
+      <div class="sig"><h4 data-i18n="sig5t"></h4><p data-i18n="sig5d"></p></div>
+      <div class="sig"><h4 data-i18n="sig6t"></h4><p data-i18n="sig6d"></p></div>
+    </div>
+  </section>
+
+  <footer>
+    <p data-i18n="note"></p>
+    <p><span data-i18n="resTitle"></span>: <a href="https://cybercrime.gov.in" target="_blank" rel="noopener" data-i18n="resLink"></a></p>
+    <p data-i18n="built"></p>
+  </footer>
+
+  <script>
+    const LANGS = {
+      hi: {
+        speech: "hi-IN",
+        navCheck: "जाँचिए", navHow: "कैसे काम करता है", navSignals: "संकेत",
+        badge: "प्रोटोटाइप · बिना API key के चलता है",
+        heroTitle: "कॉल पर भरोसा करने से पहले जाँच लीजिए",
+        heroSub: "बस बोलिए कि कॉल करने वाले ने क्या कहा। हम आपकी भाषा में बताएँगे कि यह स्कैम लगता है या नहीं।",
+        stat1: "भाषाएँ", stat2: "चेतावनी संकेत जाँचे जाते हैं", stat3: "API key की ज़रूरत",
+        checkTitle: "कॉल या मैसेज जाँचिए",
+        checkSub: "बोलिए या लिखिए, फिर जाँचिए बटन दबाइए",
+        prompt: "बताइए, कॉल करने वाले ने क्या कहा?",
+        mic: "बोलिए",
+        placeholder: "बोलकर या यहाँ लिखकर बताइए",
+        sample: "उदाहरण आज़माइए",
+        check: "जाँचिए",
+        empty: "पहले बोलिए या कुछ लिखिए",
+        listening: "सुन रहे हैं...",
+        checking: "जाँच रहे हैं...",
+        serverError: "सर्वर से जुड़ नहीं पाया",
+        noSpeech: "कुछ सुनाई नहीं दिया, फिर से बोलिए",
+        micDenied: "माइक की अनुमति दीजिए",
+        micFail: "आवाज़ साफ़ नहीं आई, फिर से बोलिए या लिखिए",
+        noBrowser: "इस ब्राउज़र में आवाज़ नहीं चलती, कृपया Chrome में खोलिए या लिखिए",
+        noVoice: "इस डिवाइस पर इस भाषा की आवाज़ नहीं है, कृपया लिखा हुआ पढ़िए",
+        reasonsTitle: "कारण:",
+        noSigns: "कोई साफ़ स्कैम संकेत नहीं मिला। इसका मतलब सुरक्षित होना नहीं है।",
+        goodPrefix: "अच्छा संकेत: ",
+        listen: "सुनिए",
+        shared: "मैंने कुछ शेयर कर दिया है",
+        family: "परिवार को बताइए",
+        sharedPanel: "अभी अपने बैंक को उसके आधिकारिक नंबर पर फ़ोन करके कार्ड या खाता रुकवाइए। फिर साइबर क्राइम की आधिकारिक हेल्पलाइन या पोर्टल पर शिकायत दर्ज कीजिए।",
+        familyPanel: "संदेश: आपके परिवार के सदस्य को एक संदिग्ध स्कैम कॉल आया है। कृपया उन्हें फ़ोन करें। (यह डेमो है, कुछ भेजा नहीं गया।)",
+        howTitle: "यह कैसे काम करता है", howSub: "चार आसान कदम",
+        step1t: "बोलिए या लिखिए", step1d: "कॉल करने वाले ने जो कहा, अपनी भाषा में बताइए।",
+        step2t: "संकेत जाँचे जाते हैं", step2d: "OTP माँगना, गिरफ्तारी की धमकी जैसी जानी-पहचानी ठगी की चालें खोजी जाती हैं।",
+        step3t: "साफ़ जवाब", step3d: "स्कैम लगता है, संदिग्ध है, या पक्का नहीं। ‘सुरक्षित’ कभी नहीं कहता।",
+        step4t: "आगे क्या करें", step4d: "फ़ोन काटिए, खुद आधिकारिक नंबर पर कॉल कीजिए और परिवार को बताइए।",
+        sigTitle: "हम किन चालों को पकड़ते हैं", sigSub: "ऐप आपके शब्दों में यही संकेत खोजता है।",
+        sig1t: "OTP या पासवर्ड माँगना", sig1d: "OTP और PIN किसी के साथ साझा नहीं करने चाहिए।",
+        sig2t: "पैसे भेजने को कहना", sig2d: "‘अभी पैसे भेजो’ जैसी माँग खतरे की निशानी है।",
+        sig3t: "पुलिस या CBI बनकर धमकी", sig3d: "गिरफ्तारी या वारंट का डर दिखाकर घबराहट पैदा करना।",
+        sig4t: "वीडियो कॉल पर रोके रखना", sig4d: "‘कॉल मत काटिए’ कहकर आपको अकेला रखना।",
+        sig5t: "किसी को न बताने को कहना", sig5d: "ठग चाहते हैं कि आप परिवार से बात न करें।",
+        sig6t: "ऐप इंस्टॉल या स्क्रीन शेयर", sig6d: "इससे ठग आपके फ़ोन तक पहुँच सकते हैं।",
+        note: "यह एक प्रोटोटाइप है। यह लाइव फ़ोन कॉल नहीं सुन सकता और कभी ‘सुरक्षित’ नहीं कहता। हमेशा खुद आधिकारिक नंबर पर कॉल करके पूछिए।",
+        resTitle: "आधिकारिक संसाधन", resLink: "राष्ट्रीय साइबर अपराध रिपोर्टिंग पोर्टल",
+        built: "India Runs on Voice हैकाथॉन के लिए बनाया गया",
+        samples: [
+          "कोई CBI से बोल रहा है, कह रहा है मेरे नाम पर पार्सल में ड्रग्स मिले हैं, अभी वीडियो कॉल पर आओ और किसी को मत बताना",
+          "Bank se bol rahe hain, KYC update karna hai, abhi OTP bata do warna account band ho jayega",
+          "Courier ka message aaya hai, parcel atka hai, is link par click karo, parcel aaj hi deliver hoga",
+          "Your OTP is 4821 for payment of Rs 500 at a store. Never share this OTP with anyone."
+        ],
+        labels: {
+          scam: "स्कैम लगता है",
+          suspicious: "संदिग्ध है, पहले जाँचिए",
+          unsure: "पक्का नहीं, आधिकारिक नंबर से पूछिए"
+        },
+        advice: {
+          scam: "यह स्कैम लगता है। फ़ोन काट दीजिए। कोई OTP या पैसे मत भेजिए, कोई ऐप इंस्टॉल मत कीजिए। चिंता हो तो खुद आधिकारिक नंबर पर कॉल कीजिए।",
+          suspicious: "यह संदिग्ध लगता है। कोई लिंक न खोलें, कुछ शेयर न करें। खुद आधिकारिक नंबर पर कॉल करके पूछिए।",
+          unsure: "पक्का पता नहीं चल रहा। कुछ भी बताने या भेजने से पहले खुद आधिकारिक नंबर पर कॉल करके पूछिए।"
+        },
+        reasons: {
+          otp: "OTP, PIN या पासवर्ड माँगता है",
+          money: "पैसे भेजने को कहता है",
+          authority: "पुलिस या एजेंसी बनकर गिरफ्तारी की धमकी देता है",
+          video: "वीडियो कॉल पर आने को कहता है",
+          secret: "किसी को न बताने को कहता है",
+          app: "ऐप इंस्टॉल करने या स्क्रीन शेयर करने को कहता है",
+          urgency: "जल्दबाज़ी कराता है",
+          courier: "कूरियर या पार्सल का ज़िक्र है",
+          kyc: "KYC या खाता बंद होने का ज़िक्र है",
+          electricity: "बिजली कटने का ज़िक्र है",
+          link: "लिंक है",
+          prize: "इनाम या आसान नौकरी का ज़िक्र है",
+          otp_warning: "OTP किसी को न बताने की चेतावनी है, असली बैंक ऐसा कहते हैं"
+        }
+      },
+      
+      en: {
+        speech: "en-IN",
+        navCheck: "Check", navHow: "How it works", navSignals: "Warning signs",
+        badge: "Prototype · works without API keys",
+        heroTitle: "Check the call before you trust it",
+        heroSub: "Just say what the caller told you. We will tell you in your language whether it looks like a scam.",
+        stat1: "languages", stat2: "warning signs checked", stat3: "API keys needed",
+        checkTitle: "Check a call or message",
+        checkSub: "Speak or type, then press Check",
+        prompt: "What did the caller say?",
+        mic: "Speak",
+        placeholder: "Speak or type here",
+        sample: "Try an example",
+        check: "Check",
+        empty: "Please speak or type something first",
+        listening: "Listening...",
+        checking: "Checking...",
+        serverError: "Could not reach the server",
+        noSpeech: "Heard nothing, please speak again",
+        micDenied: "Please allow the microphone",
+        micFail: "Could not hear clearly, speak again or type",
+        noBrowser: "Voice does not work in this browser, please open in Chrome or type",
+        noVoice: "This device has no voice for this language, please read the text",
+        reasonsTitle: "Why:",
+        noSigns: "No clear scam signs found. That does not mean it is safe.",
+        goodPrefix: "Good sign: ",
+        listen: "Listen",
+        shared: "I already shared something",
+        family: "Tell my family",
+        sharedPanel: "Call your bank right now on its official number and ask them to block your card or account. Then report it on the official cybercrime helpline or portal.",
+        familyPanel: "Message: A member of your family got a suspected scam call. Please call them. (This is a demo, nothing was sent.)",
+        howTitle: "How it works", howSub: "Four simple steps",
+        step1t: "Speak or type", step1d: "Tell the app what the caller said, in your own language.",
+        step2t: "Warning signs are checked", step2d: "It looks for known scam tricks such as OTP requests and arrest threats.",
+        step3t: "A clear answer", step3d: "Looks like a scam, suspicious, or not sure. It never says 'safe'.",
+        step4t: "What to do next", step4d: "Hang up, call the official number yourself, and tell your family.",
+        sigTitle: "The tricks we look for", sigSub: "These are the warning signs the app searches for in your words.",
+        sig1t: "Asking for an OTP or password", sig1d: "OTPs and PINs should never be shared with anyone.",
+        sig2t: "Asking you to send money", sig2d: "A demand like 'send money now' is a danger sign.",
+        sig3t: "Fake police or CBI threats", sig3d: "Creating panic with arrest or warrant threats.",
+        sig4t: "Keeping you on a video call", sig4d: "Saying 'do not hang up' to keep you isolated.",
+        sig5t: "Telling you to keep it secret", sig5d: "Scammers want you to avoid talking to family.",
+        sig6t: "Install an app or share your screen", sig6d: "This can give scammers access to your phone.",
+        note: "This is a prototype. It cannot listen to live phone calls and never says 'safe'. Always call the official number yourself to check.",
+        resTitle: "Official resource", resLink: "National Cyber Crime Reporting Portal",
+        built: "Built for the India Runs on Voice hackathon",
+        samples: [
+          "I am calling from the CBI. Drugs were found in a parcel in your name. Join a video call now and do not tell anyone.",
+          "This is your bank. Your KYC is pending. Tell me the OTP now or your account will be blocked.",
+          "Your parcel is stuck. Click this link to reschedule delivery today.",
+          "Your OTP is 4821 for payment of Rs 500 at a store. Never share this OTP with anyone."
+        ],
+        labels: {
+          scam: "Looks like a scam",
+          suspicious: "Suspicious, check first",
+          unsure: "Not sure, check the official number"
+        },
+        advice: {
+          scam: "This looks like a scam. Hang up the phone. Do not send any OTP or money, and do not install any app. If you are worried, call the official number yourself.",
+          suspicious: "This looks suspicious. Do not open any link and do not share anything. Call the official number yourself and ask.",
+          unsure: "I cannot be sure. Before telling or sending anything, call the official number yourself and ask."
+        },
+        reasons: {
+          otp: "Asks for an OTP, PIN or password",
+          money: "Asks you to send money",
+          authority: "Pretends to be police or an agency and threatens arrest",
+          video: "Wants you on a video call",
+          secret: "Tells you to keep it secret",
+          app: "Asks you to install an app or share your screen",
+          urgency: "Creates urgency",
+          courier: "Mentions a courier or parcel",
+          kyc: "Mentions KYC or account blocking",
+          electricity: "Mentions an electricity cut",
+          link: "Contains a link",
+          prize: "Mentions a prize or an easy job",
+          otp_warning: "It warns you not to share the OTP, which genuine banks do"
+        }
+      }
+    };
+
+  
+    const langSelect = document.getElementById("lang-select");
+    const micButton = document.getElementById("mic");
+    const statusBox = document.getElementById("status");
+    const textBox = document.getElementById("text");
+    const goButton = document.getElementById("go");
+    const resultBox = document.getElementById("result");
+    const labelBox = document.getElementById("label");
+    const messageBox = document.getElementById("message");
+    const reasonsList = document.getElementById("reasons");
+    const panelBox = document.getElementById("panel");
+
+    let current = "hi";
+    let lastData = null;
+    let recognition = null;
+    let sampleIndex = 0;
+
+    function t() {
+      return LANGS[current];
+    }
+
+    function applyLanguage(code) {
+      current = code;
+      document.documentElement.lang = code;
+      langSelect.value = code;
+      for (const el of document.querySelectorAll("[data-i18n]")) {
+        el.textContent = t()[el.dataset.i18n];
+      }
+      textBox.placeholder = t().placeholder;
+      panelBox.style.display = "none";
+      statusBox.textContent = recognition ? "" : t().noBrowser;
+      sampleIndex = 0;
+      if (lastData) {
+        showResult(lastData, false);
+      }
+      try {
+        localStorage.setItem("lang", code);
+      } catch (e) {}
+    }
+
+    function showResult(data, shouldSpeak) {
+      lastData = data;
+      const strings = t();
+      resultBox.className = data.verdict;
+      resultBox.style.display = "block";
+      labelBox.textContent = strings.labels[data.verdict];
+      messageBox.textContent = strings.advice[data.verdict];
+
+      const items = [];
+      for (const code of data.codes) {
+        items.push(strings.reasons[code]);
+      }
+      for (const code of data.good_codes) {
+        items.push(strings.goodPrefix + strings.reasons[code]);
+      }
+      if (items.length === 0) {
+        items.push(strings.noSigns);
+      }
+      reasonsList.innerHTML = "";
+      for (const item of items) {
+        const li = document.createElement("li");
+        li.textContent = item;
+        reasonsList.appendChild(li);
+      }
+
+      if (shouldSpeak) {
+        speak(strings.advice[data.verdict]);
+      }
+    }
+
+    function speak(message) {
+      if (!("speechSynthesis" in window)) {
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(message);
+      utterance.lang = t().speech;
+      utterance.rate = 0.85;
+      const voices = window.speechSynthesis.getVoices();
+      const prefix = t().speech.slice(0, 2);
+      const hasVoice = voices.some(v => v.lang.toLowerCase().startsWith(prefix));
+      if (voices.length > 0 && !hasVoice) {
+        statusBox.textContent = t().noVoice;
+      }
+      window.speechSynthesis.speak(utterance);
+    }
+
+    async function checkText() {
+      const typed = textBox.value.trim();
+      if (typed === "") {
+        statusBox.textContent = t().empty;
+        return;
+      }
+      statusBox.textContent = t().checking;
+      try {
+        const response = await fetch("/check", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: typed })
+        });
+        if (!response.ok) {
+          statusBox.textContent = t().serverError;
+          return;
+        }
+        const data = await response.json();
+        statusBox.textContent = "";
+        showResult(data, true);
+      } catch (error) {
+        statusBox.textContent = t().serverError;
+      }
+    }
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      recognition = new SpeechRecognition();
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onresult = function (event) {
+        textBox.value = event.results[0][0].transcript;
+        checkText();
+      };
+      recognition.onerror = function (event) {
+        if (event.error === "no-speech") {
+          statusBox.textContent = t().noSpeech;
+        } else if (event.error === "not-allowed") {
+          statusBox.textContent = t().micDenied;
+        } else {
+          statusBox.textContent = t().micFail;
+        }
+      };
+      recognition.onend = function () {
+        micButton.classList.remove("listening");
+      };
+      micButton.onclick = function () {
+        recognition.lang = t().speech;
+        statusBox.textContent = t().listening;
+        micButton.classList.add("listening");
+        try {
+          recognition.start();
+        } catch (e) {}
+      };
+    } else {
+      micButton.disabled = true;
+    }
+
+    goButton.onclick = checkText;
+    document.getElementById("sample").onclick = function () {
+      const list = t().samples;
+      textBox.value = list[sampleIndex % list.length];
+      sampleIndex = sampleIndex + 1;
+      checkText();
+    };
+    langSelect.onchange = function () {
+      applyLanguage(langSelect.value);
+    };
+    
+    document.getElementById("listen").onclick = function () {
+      if (lastData) {
+        speak(t().advice[lastData.verdict]);
+      }
+    };
+    document.getElementById("shared").onclick = function () {
+      panelBox.style.display = "block";
+      panelBox.textContent = t().sharedPanel;
+    };
+    document.getElementById("family").onclick = function () {
+      panelBox.style.display = "block";
+      panelBox.textContent = t().familyPanel;
+    };
+       applyLanguage("en");
+  </script>
+</body>
+</html>
