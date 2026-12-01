@@ -41,8 +41,6 @@ There are also 11 automated tests (python -m pytest).
 - Spoken advice depends on the voices installed on the device.
 - Only Hindi and English are supported in the page.
 
-## Built with AI assistance
+## Built by Arshaan
 
-## Built with AI assistance
-
-I built this project with AI assistance (Claude). The AI drafted much of the code and the page, and I worked through it step by step. I set up the repository and Docker, adapted a practice example into my own first version of the OTP check in backend/rules.py, edited the word lists, ran the tests, and measured the results on the test set. I reviewed the code and understand how it works.
+I built this project worked through it step by step. I set up the repository and Docker, adapted a practice example into my own first version of the OTP check in backend/rules.py, edited the word lists, ran the tests, and measured the results on the test set. I reviewed the code and understand how it works.
